@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TicketKoi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#FFFFFF',
+                        accent: '#F3F4F6'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="text-2xl font-bold text-primary">🚌 TicketKoi</a>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-gray-600 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-primary transition font-medium">Home</a>
+                    <a href="index.html#search" class="text-gray-700 hover:text-primary transition font-medium">Find Ticket</a>
+                    <a href="register.html" class="text-gray-700 hover:text-primary transition font-medium">Sell Ticket</a>
+                </div>
+            </div>
+            
+            <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 border-t pt-4">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-primary transition font-medium">Home</a>
+                <a href="index.html#search" class="block py-2 text-gray-700 hover:text-primary transition font-medium">Find Ticket</a>
+                <a href="register.html" class="block py-2 text-gray-700 hover:text-primary transition font-medium">Sell Ticket</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Registration Section -->
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div class="max-w-md mx-auto">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div class="text-center mb-8">
+                        <h1 class="text-3xl font-bold text-gray-800 mb-2">Seller Registration</h1>
+                        <p class="text-gray-600">Register to sell your bus tickets</p>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">Phone Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="Enter your phone number" required
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition">
+                        </div>
+                        
+                        <div id="errorMessage" class="hidden mb-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg"></div>
+                        
+                        <button type="submit" 
+                            class="w-full bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition transform hover:scale-105 shadow-lg">
+                            Register & Continue
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center">
+                        <p class="text-gray-600">Already registered? <a href="dashboard.html" class="text-primary hover:underline font-medium">Go to Dashboard</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2">🚌 TicketKoi</p>
+            <p class="text-gray-400">© 2025 TicketKoi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const registerForm = document.getElementById('registerForm');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+            
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullName = document.getElementById('fullName').value.trim();
+                const phoneNumber = document.getElementById('phoneNumber').value.trim();
+                
+                // Validation
+                if (!fullName || !phoneNumber) {
+                    errorMessage.textContent = 'Please fill in all fields';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+                
+                if (phoneNumber.length < 10) {
+                    errorMessage.textContent = 'Please enter a valid phone number';
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+                
+                // Save user data
+                const user = {
+                    id: Date.now(),
+                    fullName: fullName,
+                    phoneNumber: phoneNumber,
+                    registeredAt: new Date().toISOString()
+                };
+                
+                localStorage.setItem('ticketkoi_user', JSON.stringify(user));
+                
+                // Show success and redirect
+                alert('Registration successful! Redirecting to dashboard...');
+                window.location.href = 'dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>
